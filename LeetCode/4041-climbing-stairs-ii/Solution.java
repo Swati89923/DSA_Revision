@@ -1,19 +1,38 @@
+
+import java.util.Arrays;
+
 class Solution {
     public int climbStairs(int n, int[] costs) {
-       int[] dp=new int[n+1];
+        int[] dp = new int[n + 1];
 
-       dp[0]=0;
+        Arrays.fill(dp, -1);
 
-       for(int i=1;i<=n; i++){
-           dp[i]=Integer.MAX_VALUE;
+        return solve(n, costs, dp);
+    }
 
-           for(int j=1; j<=3; j++){
-            if(i-j >= 0) {
-                int cost= dp[i-j] + costs[i-1] + j*j;
-                dp[i]= Math.min(dp[i],cost);
+    private int solve(int i, int[] cost, int[] dp) {
+
+        if (i == 0) {
+            return 0;
+        }
+
+        if (dp[i] != -1) {
+            return dp[i];
+        }
+
+        int minCost = Integer.MAX_VALUE;
+
+        for (int j = 1; j <= 3; j++) {
+
+            if (i - j >= 0) {
+                int prevCost = solve(i - j, cost, dp);
+
+                int currCost = prevCost + cost[i - 1] + j * j;
+
+                minCost = Math.min(minCost, currCost);
             }
-           }
-       }
-       return dp[n];
+        }
+
+        return dp[i] = minCost;
     }
 }
