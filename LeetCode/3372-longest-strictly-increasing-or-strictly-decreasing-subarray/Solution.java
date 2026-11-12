@@ -1,40 +1,26 @@
 class Solution {
     public int longestMonotonicSubarray(int[] nums) {
-        
-        // longest inc subarr
-        int l=0;
-        int r=1;
-        int count=1;
-        int maxCount=1;
-        while(r<nums.length){
-            if(nums[l]<nums[r]){
-                count++;
-            }
-            else{
-               count=1;
-            }
-            maxCount=Math.max(count,maxCount);
-            l++;
-            r++;
-        }
-       // longest dec subarray
-        int left=0;
-        int right=1;
-        int ct=1;
-        int mct=1;
-        while(right<nums.length){
-            if(nums[left]>nums[right]){
-                ct++;
-            }
-            else{
-                ct=1;
-            }
-            mct=Math.max(ct,mct);
-            left++;
-            right++;
-        }
+        int n = nums.length;
 
-        return Math.max(maxCount,mct);
+        int inc = 1;
+        int dec = 1;
+        int max = 1;
+
+        for(int i = 1; i < n; i++){
+            if(nums[i] > nums[i-1]){
+                inc++;
+                dec = 1;
+            }
+            else if(nums[i] < nums[i-1]){
+                dec++;
+                inc = 1;
+            }
+            else{
+                inc = 1;
+                dec = 1;
+            }
+            max = Math.max(max, Math.max(inc, dec));
+        }
+        return max;
     }
-
 }
