@@ -1,19 +1,43 @@
 class Solution {
+    class TrieNode{
+        TrieNode[] children = new TrieNode[26];
+        int childCount = 0;
+        boolean isEndOfWord = false;
+
+    }
+
+    TrieNode root = new TrieNode();
     public String longestCommonPrefix(String[] strs) {
-        String prefix = strs[0];
-        int length = strs[0].length();
+        
+        //Inser all string into tries;
+        for(String word : strs){
 
-        for(int i = 1; i < strs.length; i++){
-            String s = strs[i];
+            TrieNode curr = root;
 
-            while(length > s.length() || !prefix.equals(s.substring(0, length))){
-                length--;
-                if(length == 0){
-                    return "";
+            for(char ch : word.toCharArray()){
+                int index = ch - 'a';
+
+                if(curr.children[index] == null){
+                    curr.children[index] = new TrieNode();
+                    curr.childCount++;
                 }
-                prefix = prefix.substring(0, length);
+                curr = curr.children[index];
+            }
+            curr.isEndOfWord = true;
+        }
+        // Travers the common path
+        StringBuilder prefix = new StringBuilder();
+        TrieNode curr = root;
+
+        while(curr.childCount == 1 && !curr.isEndOfWord){
+            for(int i = 0 ; i < 26; i++){
+                if(curr.children[i] != null){
+                    prefix.append((char)(i+'a'));
+                    curr = curr.children[i];
+                    break;
+                }
             }
         }
-        return prefix;
+        return prefix.toString();
     }
 }
