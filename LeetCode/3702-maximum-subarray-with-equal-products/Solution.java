@@ -1,39 +1,30 @@
-
 class Solution {
+
     public int maxLength(int[] nums) {
+        int res = 2;
+        int prodVal = 1;
         int n = nums.length;
-        int maxLen = 0;
+        int start = 0,
+            end = 0;
 
-        for (int i = 0; i < n; i++) {
-            int product = 1;
-            int gcd = 0;
-            int lcm = 1;
-
-            for (int j = i; j < n; j++) {
-                product *= nums[j];
-
-                gcd = gcd(gcd, nums[j]);
-                lcm = lcm(lcm, nums[j]);
-
-                if (product == gcd * lcm) {
-                    maxLen = Math.max(maxLen, j - i + 1);
-                }
+        while (end < n) {
+            while (gcd(prodVal, nums[end]) > 1) {
+                prodVal /= nums[start];
+                start++;
             }
+            prodVal *= nums[end];
+            res = Math.max(res, end - start + 1);
+            end++;
         }
-
-        return maxLen;
+        return res;
     }
 
-    private int gcd(int a, int b) {
-        while (b != 0) {
-            int temp = b;
-            b = a % b;
-            a = temp;
+    private int gcd(int num1, int num2) {
+        while (num2 != 0) {
+            int temp = num1;
+            num1 = num2;
+            num2 = temp % num2;
         }
-        return a;
-    }
-
-    private int lcm(int a, int b) {
-        return (a / gcd(a, b)) * b;
+        return num1;
     }
 }
