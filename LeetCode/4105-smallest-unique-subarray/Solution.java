@@ -1,39 +1,62 @@
 class Solution {
-    public int smallestUniqueSubarray(int[] nums) {
-        int n = nums.length;
-        final long MOD1 = 1000000007L, MOD2 = 1000000009L;
-        final long BASE1 = 1000003L, BASE2 = 1000033L;
-        long[] h1 = new long[n + 1], h2 = new long[n + 1];
-        long[] p1 = new long[n + 1], p2 = new long[n + 1];
-        p1[0] = p2[0] = 1;
-        for (int i = 0; i < n; i++) {
-            h1[i + 1] = (h1[i] * BASE1 + nums[i]) % MOD1;
-            h2[i + 1] = (h2[i] * BASE2 + nums[i]) % MOD2;
-            p1[i + 1] = p1[i] * BASE1 % MOD1;
-            p2[i + 1] = p2[i] * BASE2 % MOD2;
+    private static final long MOD = 1_000_000_007L;
+
+    private long computeHash(int[] v, int i, int j, long base) {
+        long p = 1;
+        long ret = 0;
+        for (int x = i; x <= j; x++) {
+            ret = (ret + (v[x] * p) % MOD) % MOD;
+            p = (p * base) % MOD;
         }
-        int lo = 1, hi = n, ans = n;
-        while (lo <= hi) {
-            int mid = lo + (hi - lo) / 2;
-            if (hasUnique(nums, mid, h1, h2, p1, p2, MOD1, MOD2)) {
+        return ret;
+    }
+
+    private long binpow(long a, long b) {
+        long ret = 1;
+        a %= MOD;
+        while (b > 0) {
+            if ((b & 1) == 1) {
+                ret = (ret * a) % MOD;
+            }
+            a = (a * a) % MOD;
+            b >>= 1;
+        }
+        return ret;
+    }
+
+    private boolean check(int[] v, int m) {
+        Map<Long, Integer> mp = new HashMap<>();
+        long base = 13;
+        long x = computeHash(v, 0, m - 1, base);
+        long p = binpow(base, m - 1);
+        long inv = binpow(base, MOD - 2);
+
+        mp.put(x, 1);
+
+        for (int i = 0, j = m; j < v.length; i++, j++) {
+            x = ((x - v[i]) % MOD + MOD) % MOD;
+            x = (x * inv) % MOD;
+            x = (x + (v[j] * p) % MOD) % MOD;
+            mp.put(x, mp.getOrDefault(x, 0) + 1);
+        }
+
+        for (int count : mp.values()) {
+            if (count == 1) return true;
+        }
+        return false;
+    }
+
+    public int smallestUniqueSubarray(int[] nums) {
+        int low = 1, high = nums.length, ans = nums.length;
+        while (low <= high) {
+            int mid = low + (high - low) / 2;
+            if (check(nums, mid)) {
                 ans = mid;
-                hi = mid - 1;
+                high = mid - 1;
             } else {
-                lo = mid + 1;
+                low = mid + 1;
             }
         }
         return ans;
-    }
-    private boolean hasUnique(int[] nums, int len, long[] h1, long[] h2, long[] p1, long[] p2, long MOD1, long MOD2) {
-        Map<Long, Integer> cnt = new HashMap<>();
-        int n = nums.length;
-        for (int i = 0; i + len <= n; i++) {
-            long a = (h1[i + len] - h1[i] * p1[len] % MOD1 + MOD1) % MOD1;
-            long b = (h2[i + len] - h2[i] * p2[len] % MOD2 + MOD2) % MOD2;
-            long key = a * MOD2 + b;
-            cnt.put(key, cnt.getOrDefault(key, 0) + 1);
-        }
-        for (int v : cnt.values()) if (v == 1) return true;
-        return false;
     }
 }
