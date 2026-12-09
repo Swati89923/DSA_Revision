@@ -1,4 +1,4 @@
-# DSA Revision
+# DSA_Revision
 
 Daily LeetCode problems + my solutions. The table below updates automatically
 (GitHub Action) whenever a new folder is pushed into `leetcode/`.
