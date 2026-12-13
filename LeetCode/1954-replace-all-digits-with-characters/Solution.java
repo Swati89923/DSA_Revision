@@ -1,9 +1,21 @@
 class Solution {
     public String replaceDigits(String s) {
-        char[] arr = s.toCharArray();
-        for(int i = 1; i < arr.length; i += 2) {
-            arr[i] = (char) (arr[i-1] + (arr[i] - '0'));
+        StringBuilder st = new StringBuilder();
+
+        for(int i = 0; i < s.length(); i+=2){
+            char ch = s.charAt(i);
+            st.append(ch);
+            if(i+1 < s.length()){
+                char next = s.charAt(i+1);
+                char sh = shift(ch, next);
+                st.append(sh);
+            }
         }
-        return new String(arr);
+        return st.toString();
+    }
+    private char shift(char c, char x){
+        int n = x - '0';
+        char nextChar = (char)(c + n);
+        return nextChar;
     }
 }
