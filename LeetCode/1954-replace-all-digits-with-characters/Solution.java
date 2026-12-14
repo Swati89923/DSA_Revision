@@ -1,15 +1,9 @@
 class Solution {
     public String replaceDigits(String s) {
-        StringBuilder st =new StringBuilder();
-        for(int i=0;i<s.length();i++){
-            if(Character.isDigit(s.charAt(i))){
-                int x=s.charAt(i)-'0';
-                st.append((char)(s.charAt(i-1)+x));
-            }
-            else{
-                st.append(s.charAt(i));
-            }
+        char[] arr = s.toCharArray();
+        for(int i = 1; i < arr.length; i += 2) {
+            arr[i] = (char) (arr[i-1] + (arr[i] - '0'));
         }
-        return st.toString();
+        return new String(arr);
     }
 }
