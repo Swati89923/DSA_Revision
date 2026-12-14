@@ -1,27 +1,24 @@
 class Solution {
     public String reverseWords(String s) {
-         ArrayList<String> ar=new ArrayList<>();
-         String sub="";
-         for(int i=0;i<s.length(); i++){
-           
-            if(s.charAt(i)==' '){
-                if(!sub.isEmpty()){
-                ar.add(sub);
-                sub="";
-                }
+        int i = s.length() - 1;
+        StringBuilder sb = new StringBuilder();
+
+        while(i >= 0) {
+            while(i >= 0 &&  s.charAt(i) == ' ') {
+                i--;
             }
-            else{
-                sub+=s.charAt(i);
+            if(i < 0) break;
+
+            int end = i;
+            while(i >= 0 && s.charAt(i) != ' '){
+                i--;
             }
-         }
-         if(!sub.isEmpty()){
-            ar.add(sub);
-         }
-         int n=ar.size();
-         String[] ans=new String[n];
-         for(int i=n-1, j=0;i>=0 && j<n;i-- , j++){
-            ans[j]=ar.get(i);
-         }
-         return String.join(" ",ans);
+            if(sb.length() > 0) {
+                sb.append(' ');
+            }
+            sb.append(s.substring(i+1, end+1));
+        }
+        return sb.toString();
+        
     }
 }
