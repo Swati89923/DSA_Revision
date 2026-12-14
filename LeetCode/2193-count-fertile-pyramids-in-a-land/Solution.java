@@ -1,37 +1,43 @@
 class Solution {
     public int countPyramids(int[][] grid) {
-        int m=grid.length;
-        int n=grid[0].length;
+        int m = grid.length, n = grid[0].length;
+        int[][] f = new int[m][n];
 
-        return count(grid,false)+count(grid, true);
-    }
+        int ans = 0;
 
-    public static int count(int[][] grid, boolean inverse){
-        int m=grid.length;
-        int n=grid[0].length;
-        int[][] dp = new int[m][n];
-        int ans=0;
-
-        for(int k=0; k<m; k++){
-            int i= inverse ?k: m-1-k;
-
-            for(int j=0; j<n; j++){
-
-                if(grid[i][j] ==1){
-                    int min=0;
-
-                    if(inverse && i>0 && j>0 && j<n-1){
-                        min=Math.min(dp[i-1][j-1],Math.min(dp[i-1][j],dp[i-1][j+1]));
-                    }
-
-                    else if(!inverse && i<m-1 && j>0 && j<n-1){
-                        min=Math.min(dp[i+1][j-1],Math.min(dp[i+1][j],dp[i+1][j+1]));
-                    }
-                    dp[i][j]=1+min;
-                    ans+= dp[i][j] -1;
+        for (int i = m - 1; i >= 0; --i) {
+            for (int j = 0; j < n; ++j) {
+                if (grid[i][j] == 0) {
+                    f[i][j] = -1;
+                } else if (i == m - 1 || j == 0 || j == n - 1) {
+                    f[i][j] = 0;
+                } else {
+                    f[i][j] =
+                        Math.min(
+                            Math.min(f[i + 1][j - 1], f[i + 1][j]),
+                            f[i + 1][j + 1]
+                        ) + 1;
+                    ans += f[i][j];
                 }
             }
         }
-        return ans; 
+        for (int i = 0; i < m; ++i) {
+            for (int j = 0; j < n; ++j) {
+                if (grid[i][j] == 0) {
+                    f[i][j] = -1;
+                } else if (i == 0 || j == 0 || j == n - 1) {
+                    f[i][j] = 0;
+                } else {
+                    f[i][j] =
+                        Math.min(
+                            Math.min(f[i - 1][j - 1], f[i - 1][j]),
+                            f[i - 1][j + 1]
+                        ) + 1;
+                    ans += f[i][j];
+                }
+            }
+        }
+        return ans;
     }
 }
+
