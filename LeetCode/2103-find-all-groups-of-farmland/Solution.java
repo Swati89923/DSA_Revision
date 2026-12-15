@@ -1,55 +1,32 @@
 class Solution {
-
-    int maxRow, maxCol;
-
     public int[][] findFarmland(int[][] land) {
+        List<int[]> result = new ArrayList<>();
+        int m=land.length;
+        int n=land[0].length;
 
-        int m = land.length;
-        int n = land[0].length;
+        for(int i=0; i<m; i++){
+            for(int j=0; j<n; j++){
+                if(land[i][j] == 1){
 
-        List<int[]> ans = new ArrayList<>();
+                    int r2=i;
+                    int c2 = j;
 
-        for (int i = 0; i < m; i++) {
-            for (int j = 0; j < n; j++) {
+                    while(r2+1 <m && land[r2+1][j] ==1){
+                        r2++;
+                    }
+                    while(c2+1 <n && land[i][c2+1]==1){
+                        c2++;
+                    }
+                    result.add(new int[]{i,j,r2,c2});
 
-                if (land[i][j] == 1) {
-
-                    maxRow = i;
-                    maxCol = j;
-
-                    dfs(land, i, j);
-
-                    ans.add(new int[]{
-                        i, j, maxRow, maxCol
-                    });
+                    for(int r=i; r<=r2; r++) {
+                        for (int c=j; c <= c2; c++) {
+                            land[r][c]=0;
+                        }
+                    }
                 }
             }
         }
-
-        return ans.toArray(new int[ans.size()][]);
-    }
-
-    private void dfs(int[][] land, int r, int c) {
-
-        int m = land.length;
-        int n = land[0].length;
-
-        if (r < 0 || r >= m || c < 0 || c >= n ||
-            land[r][c] != 1) {
-            return;
-        }
-
-        // Mark visited
-        land[r][c] = 0;
-
-        // Update bottom-right boundary
-        maxRow = Math.max(maxRow, r);
-        maxCol = Math.max(maxCol, c);
-
-        // Four directions
-        dfs(land, r + 1, c);
-        dfs(land, r - 1, c);
-        dfs(land, r, c + 1);
-        dfs(land, r, c - 1);
+        return result.toArray(new int[result.size()][]);
     }
 }
